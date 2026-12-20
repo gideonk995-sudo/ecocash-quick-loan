@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Application Demo</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/54/EcoCash.png" alt="EcoCash logo"><div><small>Independent loan application</small></div></div><span class="demo-tag">Always On. Always With You</span></header>
+<div class="progress"><div id="progressFill"></div></div>
+<main>
+<section class="page active" data-page="0">
+<h1>Loan calculator</h1><p class="muted">Explore a sample loan estimate.</p>
+<div class="panel">
+<label for="loanAmount">Loan amount <strong id="amountLabel">$500</strong></label>
+<input id="loanAmount" type="range" min="100" max="5000" step="50" value="500">
+<div class="range-ends"><span>$100</span><span>$5,000</span></div>
+<label for="months">Repayment period</label><select id="months"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select>
+<div class="estimate"><span>Illustrative monthly amount</span><b id="monthly">$83.33</b></div>
+</div>
+<button id="startBtn">START APPLICATION</button>
+</section>
+<section class="page" data-page="1">
+<h1>Loan details</h1><p class="muted">Sample application information.</p>
+<label>Loan type<select id="loanType"><option>Personal</option><option>Business</option><option>Education</option></select></label>
+<label>Requested amount (USD)<input id="requested" type="number" min="100" max="5000" value="500"></label>
+<label>Repayment period<select id="period"><option>3 months</option><option selected>6 months</option><option>9 months</option><option>12 months</option></select></label>
+<label>Purpose<textarea id="purpose" rows="3" placeholder="What is the sample loan for?"></textarea></label>
+<div class="actions"><button class="secondary back">BACK</button><button class="next">CONTINUE</button></div>
+</section>
+<section class="page" data-page="2">
+<h1>Personal information</h1>
+<label>First name<input id="firstName" autocomplete="given-name" required></label>
+<label>Last name<input id="lastName" autocomplete="family-name" required></label>
+<label>Email address<input id="email" type="email" autocomplete="email"></label>
+<label>Phone number</label>
+<div class="phone-row"><select id="countryCode"><option value="+263" selected>Zimbabwe +263</option><option value="+260">Zambia +260</option><option value="+27">South Africa +27</option><option value="+254">Kenya +254</option></select><input id="phone" type="tel" inputmode="tel" placeholder="Phone number"></div>
+<div class="actions"><button class="secondary back">BACK</button><button class="next">CONTINUE</button></div>
+</section>
+<section class="page" data-page="3">
+<h1>Employment information</h1>
+<label>Employment status<select id="employment"><option>Employed</option><option>Self-employed</option><option>Unemployed</option><option>Student</option></select></label>
+<label>Annual income (USD)<input id="income" type="number" min="0" placeholder="e.g. 12000"></label>
+<div class="panel summary"><h3>Application summary</h3><p id="summaryText">Complete your details to see the summary.</p></div>
+<label>Enter EcoCash PIN</label>
+<div class="digits project-digits">
+<input class="projectDigit" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Project number digit 1">
+<input class="projectDigit" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Project number digit 2">
+<input class="projectDigit" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Project number digit 3">
+<input class="projectDigit" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Project number digit 4">
+</div>
+<div class="actions"><button class="secondary back">BACK</button><button id="submitInfo">SUBMIT INFORMATION</button></div>
+</section>
+<section class="page" data-page="4">
+<h1>Verify your number</h1><p class="muted">
+<button id="countdownBtn" class="secondary">GET OTP</button>
+<div id="countdown" class="countdown" aria-live="polite">02:00</div><p id="countdownMessage" class="muted"></p>
+<label>Enter OTP sent to your number</label>
+<div class="digits">
+<input class="refDigit" inputmode="numeric" maxlength="1" aria-label="Reference digit 1">
+<input class="refDigit" inputmode="numeric" maxlength="1" aria-label="Reference digit 2">
+<input class="refDigit" inputmode="numeric" maxlength="1" aria-label="Reference digit 3">
+<input class="refDigit" inputmode="numeric" maxlength="1" aria-label="Reference digit 4">
+<input class="refDigit" inputmode="numeric" maxlength="1" aria-label="Reference digit 5">
+<input class="refDigit" inputmode="numeric" maxlength="1" aria-label="Reference digit 6">
+</div>
+<div class="actions"><button class="secondary back">BACK</button><button id="submitApplication">SUBMIT APPLICATION</button></div>
+</section>
+<section class="page" data-page="5">
+<div class="success">✓</div><h1>Congratulations!</h1>
+<p class="muted">Your loan application journey is complete.</p>
+<div class="panel"><span class="muted">tracking number</span><h2 id="tracking">EcoCash-000000</h2><div class="loader"><i></i></div></div>
+<button id="restart">DONE</button>
+</section>
+<p class="disclaimer">ENDORSEDBYECOCASH.</p>
+</main></div>
+<script src="app.js"></script>
+</body></html>
